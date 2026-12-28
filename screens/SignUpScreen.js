@@ -6,11 +6,11 @@ import { auth, db } from '../firebaseConfig';
 import { s } from '../theme';
 
 const fields = [
-  ['fullName', 'Full name'],
-  ['shopName', 'Shop name'],
-  ['email', 'Email address', { autoCapitalize: 'none', keyboardType: 'email-address' }],
-  ['password', 'Password', { secureTextEntry: true }],
-  ['confirm', 'Confirm password', { secureTextEntry: true }],
+  ['fullName', 'Full name', { placeholder: 'e.g. Maria Santos' }],
+  ['shopName', 'Shop name', { placeholder: 'e.g. Santos Sari-Sari Store' }],
+  ['email', 'Email address', { placeholder: 'example@email.com', autoCapitalize: 'none', keyboardType: 'email-address' }],
+  ['password', 'Password', { placeholder: 'e.g. store1234', secureTextEntry: true, hint: 'At least 8 characters, with a letter and a number.' }],
+  ['confirm', 'Confirm password', { placeholder: 'Type your password again', secureTextEntry: true }],
 ];
 
 export default function SignUpScreen({ navigation }) {
@@ -29,7 +29,6 @@ export default function SignUpScreen({ navigation }) {
     setBusy(true);
     try {
       const { user } = await createUserWithEmailAndPassword(auth, email.trim(), password);
-      // The screen switches to Home as soon as the account exists
       await setDoc(doc(db, 'users', user.uid), { fullName: fullName.trim(), shopName: shopName.trim() });
     } catch (e) {
       Alert.alert('Sign up problem', e.code || e.message);
@@ -57,11 +56,12 @@ export default function SignUpScreen({ navigation }) {
   );
 }
 
-function Field({ label, ...props }) {
+function Field({ label, hint, ...props }) {
   return (
     <>
       <Text style={s.label}>{label}</Text>
-      <TextInput style={s.input} {...props} />
+      <TextInput style={s.input} placeholderTextColor="#9AA59E" {...props} />
+      {hint ? <Text style={{ color: '#6B7A70', marginTop: -10, marginBottom: 16 }}>{hint}</Text> : null}
     </>
   );
 }
